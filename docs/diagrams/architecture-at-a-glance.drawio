@@ -1,0 +1,57 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CLI" value="main.py - (Python 3.10+ CLI)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;focus=1;fontFamily=Inter;fillColor=#f4717e;strokeColor=#f4717e;fontColor=#0f1729;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="KV" value="Azure Key Vault - (secret store)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=0;dashed=1;fontFamily=Inter;fillColor=#ffffff;strokeColor=#65758b;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="579" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="DRIVE" value="Google Drive - (Drive API v3)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=0;dashed=1;fontFamily=Inter;fillColor=#ffffff;strokeColor=#65758b;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="579" y="160" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="BLOB" value="Azure Blob Storage - (block blobs)" style="whiteSpace=wrap;html=1;fontSize=12;rounded=0;dashed=1;fontFamily=Inter;fillColor=#ffffff;strokeColor=#65758b;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="579" y="280" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="STATE" value="sync_state.json - (local JSON file)" style="whiteSpace=wrap;html=1;fontSize=12;shape=document;boundedLbl=1;fontFamily=Inter;fillColor=#bb7287;strokeColor=#bb7287;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="579" y="400" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="fetches service-account&lt;br&gt;JSON via HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1.0;exitY=0.2;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="CLI" target="KV">
+          <mxGeometry relative="1" as="geometry" x="0.592">
+            <Array as="points">
+              <mxPoint x="365.5" y="214" />
+              <mxPoint x="365.5" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="lists and downloads&lt;br&gt;files via HTTPS, read-&lt;br&gt;only scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1.0;exitY=0.4;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="CLI" target="DRIVE">
+          <mxGeometry relative="1" as="geometry" x="0.528">
+            <Array as="points">
+              <mxPoint x="377.5" y="238" />
+              <mxPoint x="377.5" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="uploads files with&lt;br&gt;overwrite via HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1.0;exitY=0.6;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="CLI" target="BLOB">
+          <mxGeometry relative="1" as="geometry" x="0.556">
+            <Array as="points">
+              <mxPoint x="389.5" y="262" />
+              <mxPoint x="389.5" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="reads and writes last&lt;br&gt;sync time as JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1.0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="CLI" target="STATE">
+          <mxGeometry relative="1" as="geometry" x="0.661">
+            <Array as="points">
+              <mxPoint x="401.5" y="286" />
+              <mxPoint x="401.5" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

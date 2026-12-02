@@ -1,6 +1,6 @@
 # Google Drive to Azure Blob Storage - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 8a9bd36d4*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -21,19 +21,9 @@ replace that work, and nothing in this repository should be read as an unreviewe
 
 ## 3. Architecture at a glance
 
-```mermaid
-graph LR
-    CLI["main.py - (Python 3.10+ CLI)"]
-    KV["Azure Key Vault - (secret store)"]
-    DRIVE["Google Drive - (Drive API v3)"]
-    BLOB["Azure Blob Storage - (block blobs)"]
-    STATE["sync_state.json - (local JSON file)"]
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
 
-    CLI -->|"fetches service-account JSON via HTTPS"| KV
-    CLI -->|"lists and downloads files via HTTPS, read-only scope"| DRIVE
-    CLI -->|"uploads files with overwrite via HTTPS"| BLOB
-    CLI -->|"reads and writes last sync time as JSON"| STATE
-```
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 One process runs start to finish. It obtains Google credentials from Key Vault, lists the configured folder, decides
 which files to transfer, and streams each one into the container. The only persistent state outside the two clouds is a
@@ -61,30 +51,9 @@ Behaviour that is not obvious from the names:
 
 ## 5. Data and control flow
 
-```mermaid
-sequenceDiagram
-    participant M as main.py (Python)
-    participant K as Key Vault (Azure SDK)
-    participant D as Drive API v3 (HTTPS)
-    participant S as sync_state.json (JSON)
-    participant B as Blob Storage (Azure SDK)
+![Data and control flow diagram](diagrams/data-and-control-flow.png)
 
-    M->>M: validate environment variables
-    M->>K: get Google service-account secret
-    K-->>M: credentials JSON
-    M->>D: check folder exists and is not trashed
-    M->>D: list files in folder (100 per page)
-    M->>S: read last_sync_time (if incremental)
-    loop each file
-        opt incremental enabled
-            M->>D: get modifiedTime for the file
-        end
-        M->>D: download file bytes
-        M->>B: upload blob (overwrite, content type kept)
-    end
-    M->>S: write now (UTC) if incremental and at least one success
-    M-->>M: exit 0 if no failures, otherwise 1
-```
+Diagram source: [data-and-control-flow.drawio](diagrams/data-and-control-flow.drawio)
 
 Where state lives: `sync_state.json` in the working directory holds a single ISO timestamp. Nothing is cached in memory
 between runs. Each file is downloaded fully into memory before upload.

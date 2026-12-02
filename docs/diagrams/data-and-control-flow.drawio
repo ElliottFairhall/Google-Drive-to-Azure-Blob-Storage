@@ -1,0 +1,105 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Data and control flow">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="M" value="main.py (Python)" style="whiteSpace=wrap;html=1;fontSize=12;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="140" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="K" value="Key Vault (Azure SDK)" style="whiteSpace=wrap;html=1;fontSize=12;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="291" y="40" width="140" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="D" value="Drive API v3 (HTTPS)" style="whiteSpace=wrap;html=1;fontSize=12;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="542" y="40" width="140" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="sync_state.json (JSON)" style="whiteSpace=wrap;html=1;fontSize=12;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="793" y="40" width="140" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="B" value="Blob Storage (Azure SDK)" style="whiteSpace=wrap;html=1;fontSize=12;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="40" width="140" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="frame-0" value="opt [incremental enabled]" style="text;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;dashed=1;zone=1;fontFamily=Inter;strokeColor=#665b7b;fontColor=#665b7b;" vertex="1" parent="1">
+          <mxGeometry x="62" y="436" width="1100" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="frame-1" value="loop [each file]" style="text;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=4;dashed=1;zone=1;fontFamily=Inter;strokeColor=#665b7b;fontColor=#665b7b;" vertex="1" parent="1">
+          <mxGeometry x="50" y="408" width="1124" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="validate environment variables" style="html=1;fontSize=11;align=left;spacingLeft=6;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="130" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="170" y="130" />
+              <mxPoint x="170" y="150" />
+            </Array>
+            <mxPoint x="110" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" value="get Google service-account secret" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="180" as="sourcePoint" />
+            <mxPoint x="361" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" value="credentials JSON" style="html=1;fontSize=11;verticalAlign=bottom;dashed=1;endArrow=open;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="361" y="230" as="sourcePoint" />
+            <mxPoint x="110" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" value="check folder exists and is not trashed" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="280" as="sourcePoint" />
+            <mxPoint x="612" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" value="list files in folder (100 per page)" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="330" as="sourcePoint" />
+            <mxPoint x="612" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" value="read last_sync_time (if incremental)" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="380" as="sourcePoint" />
+            <mxPoint x="863" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" value="get modifiedTime for the file" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="486" as="sourcePoint" />
+            <mxPoint x="612" y="486" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" value="download file bytes" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="536" as="sourcePoint" />
+            <mxPoint x="612" y="536" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" value="upload blob (overwrite, content type kept)" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="586" as="sourcePoint" />
+            <mxPoint x="1114" y="586" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" value="write now (UTC) if incremental and at least one success" style="html=1;fontSize=11;verticalAlign=bottom;endArrow=block;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="636" as="sourcePoint" />
+            <mxPoint x="863" y="636" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" value="exit 0 if no failures, otherwise 1" style="html=1;fontSize=11;align=left;spacingLeft=6;dashed=1;endArrow=open;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="686" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="170" y="686" />
+              <mxPoint x="170" y="706" />
+            </Array>
+            <mxPoint x="110" y="706" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
